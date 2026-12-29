@@ -44,3 +44,10 @@ A damaged line is skipped when the file is read.
 - Splitting the actions into functions (`addBook`, `borrowBook`, `returnBook`, `searchByTitle`) keeps the menu loop small.
 - Case-insensitive search with `tolower`, and checking the current state before changing it (a borrowed book cannot be borrowed again).
 - Saving and loading with `ofstream` / `ifstream`, and skipping bad lines instead of crashing.
+
+## Interview question
+
+**The shelf is a file, not a database. How do you find a book without scanning everything?**
+
+With a few hundred books, a linear scan is fine and the simplest thing that works. If the list grew, the first change would be to keep it sorted by ID and binary-search it, and the second would be an index file mapping ID to byte offset so a lookup does not read the whole shelf.
+
